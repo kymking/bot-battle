@@ -18,7 +18,7 @@ function App() {
 
   const fetchBots = async () => {
     try {
-      const response = await fetch('http://localhost:5001/bots');
+      const response = await fetch('https://json-server-vercel-nu-pied.vercel.app/bots');
       const data = await response.json();
       setBots(data);
     } catch (error) {
@@ -36,19 +36,7 @@ function App() {
     setArmy(army.filter(bot => bot.id !== botId));
   };
 
-  const dischargeBot = async (botId) => {
-  try {
-    await fetch(`http://localhost:5001/bots/${botId}`, {
-      method: "DELETE",
-    });
-    setArmy(army.filter((bot) => bot.id !== botId));
-    setBots(bots.filter((bot) => bot.id !== botId));
-    console.log("Bot discharged:", botId); // ✅ debug log
-  } catch (error) {
-    console.error("Error discharging bot:", error);
-  }
-};
-
+  
 
   const showBotSpecs = (bot) => {
     setSelectedBot(bot);
