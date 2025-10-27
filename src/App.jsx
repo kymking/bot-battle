@@ -35,7 +35,17 @@ function App() {
   const releaseFromArmy = (botId) => {
     setArmy(army.filter(bot => bot.id !== botId));
   };
-
+  const dischargeBot = async (botId) => {
+    try {
+      await fetch(`https://json-server-vercel-nu-pied.vercel.app/bots/${botId}`, {
+        method: 'DELETE',
+      });
+      setBots(bots.filter(bot => bot.id !== botId));
+      setArmy(army.filter(bot => bot.id !== botId));
+    } catch (error) {
+      console.error('Error discharging bot:', error);
+    }
+  };
   
 
   const showBotSpecs = (bot) => {
